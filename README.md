@@ -1,6 +1,28 @@
 # loglens
 
-**Zero-dependency Rust CLI** to query, analyze, and live-tail structured logs (**JSONL / NDJSON**, **logfmt**, and plain text) directly from your terminal.
+[![Release](https://img.shields.io/github/v/release/XRen78/loglens?style=flat-square&color=58a6ff)](https://github.com/XRen78/loglens/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](./LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-zero--deps-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
+
+**Zero-dependency Rust CLI** to query, analyze (`p50`/`p95`/`p99`), and live-tail structured logs (**JSONL / NDJSON**, **logfmt**, and plain text) directly from your terminal.
+
+```text
+$ loglens stats app.log --group-by service --metric http.duration_ms
+Lines scanned: 12480  |  Matched: 12480  (json: 10912, logfmt: 1568, plain: 0)
+
+Log Levels:
+  INFO    11420 ( 91.5%)  ############################
+  WARN      742 (  5.9%)  ##
+  ERROR     318 (  2.5%)  #
+
+Metric 'http.duration_ms' (n=10912):
+  min=2.10  avg=48.35  p50=24.00  p95=185.40  p99=642.80  max=1890.00
+
+Top 10 by 'service':
+     5120  api-gateway
+     4310  payments
+     3050  billing
+```
 
 ## Features
 
@@ -10,15 +32,15 @@
 - **Instant analytics (`stats`)** — log level distribution with ASCII bar chart, top error messages, `--group-by <field>` frequency tables, and `--metric <field>` latency percentiles (`min`, `avg`, `p50`, `p95`, `p99`, `max`), in pretty or JSON format.
 - **Live tailing (`tail`)** — follow growing log files in real time with the same structured filters.
 
-## Quickstart
+## Installation
 
-### Build from source
+Download a prebuilt binary from [Releases](https://github.com/XRen78/loglens/releases), or build from source:
 
 ```bash
-cargo build --release
+cargo install --git https://github.com/XRen78/loglens
 ```
 
-### Examples
+## Examples
 
 ```bash
 # Filter errors and warnings where HTTP status >= 500
@@ -37,11 +59,9 @@ loglens stats app.log --metric http.duration_ms --format json
 loglens tail /var/log/app.log --level error
 ```
 
-## Running Tests
+## Contributing
 
-```bash
-cargo test
-```
+See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License
 
