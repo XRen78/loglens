@@ -99,6 +99,22 @@ fn run_query(args: &[String]) -> ExitCode {
                 };
                 filter.contains = Some(v.clone());
             }
+            "--since" => {
+                i += 1;
+                let Some(v) = args.get(i) else {
+                    eprintln!("Missing value for --since");
+                    return ExitCode::from(2);
+                };
+                filter.since = Some(v.clone());
+            }
+            "--until" => {
+                i += 1;
+                let Some(v) = args.get(i) else {
+                    eprintln!("Missing value for --until");
+                    return ExitCode::from(2);
+                };
+                filter.until = Some(v.clone());
+            }
             "--limit" | "-n" => {
                 i += 1;
                 let Some(v) = args.get(i).and_then(|s| s.parse::<usize>().ok()) else {
@@ -212,6 +228,22 @@ fn run_stats(args: &[String]) -> ExitCode {
                     return ExitCode::from(2);
                 };
                 filter.contains = Some(v.clone());
+            }
+            "--since" => {
+                i += 1;
+                let Some(v) = args.get(i) else {
+                    eprintln!("Missing value for --since");
+                    return ExitCode::from(2);
+                };
+                filter.since = Some(v.clone());
+            }
+            "--until" => {
+                i += 1;
+                let Some(v) = args.get(i) else {
+                    eprintln!("Missing value for --until");
+                    return ExitCode::from(2);
+                };
+                filter.until = Some(v.clone());
             }
             "--group-by" | "-g" => {
                 i += 1;
@@ -339,6 +371,22 @@ fn run_tail(args: &[String]) -> ExitCode {
                     return ExitCode::from(2);
                 };
                 filter.contains = Some(v.clone());
+            }
+            "--since" => {
+                i += 1;
+                let Some(v) = args.get(i) else {
+                    eprintln!("Missing value for --since");
+                    return ExitCode::from(2);
+                };
+                filter.since = Some(v.clone());
+            }
+            "--until" => {
+                i += 1;
+                let Some(v) = args.get(i) else {
+                    eprintln!("Missing value for --until");
+                    return ExitCode::from(2);
+                };
+                filter.until = Some(v.clone());
             }
             "--poll-ms" => {
                 i += 1;

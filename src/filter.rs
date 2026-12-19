@@ -110,6 +110,8 @@ pub struct QueryFilter {
     pub exact_level: Option<Level>,
     pub predicates: Vec<Predicate>,
     pub contains: Option<String>,
+    pub since: Option<String>,
+    pub until: Option<String>,
 }
 
 impl QueryFilter {
@@ -122,6 +124,18 @@ impl QueryFilter {
         if let Some(min) = self.min_level {
             match rec.level {
                 Some(l) if l >= min => {}
+                _ => return false,
+            }
+        }
+        if let Some(ref since) = self.since {
+            match rec.timestamp {
+                Some(ref ts) if ts.as_str() >= since.as_str() => {}
+                _ => return false,
+            }
+        }
+        if let Some(ref until) = self.until {
+            match rec.timestamp {
+                Some(ref ts) if ts.as_str() <= until.as_str() => {}
                 _ => return false,
             }
         }

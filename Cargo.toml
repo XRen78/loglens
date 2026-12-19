@@ -1,6 +1,6 @@
 [package]
 name = "loglens"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Zero-dependency structured log analyzer for JSONL/NDJSON and logfmt: filter by fields, compute p50/p95/p99 latency stats, group errors, and live-tail logs."
 license = "MIT"
